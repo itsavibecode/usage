@@ -1,6 +1,6 @@
 # Usage Tracker
 
-**Version:** v0.36.0
+**Version:** v0.36.1
 
 A personal product usage tracker. Log everyday products (shampoo, toothpaste, deodorant, etc.), when you start and finish them, and what they cost — then get a clear picture of per-unit and per-day cost, total spend, and which items are still active.
 
@@ -8,7 +8,7 @@ Hosted as a static site on GitHub Pages with a Firebase Firestore backend. Phase
 
 ---
 
-## Current status (v0.36.0)
+## Current status (v0.36.1)
 
 ### ✅ Phase 1 — Data structure
 Data schema and calculations are in place. Each product stores:
@@ -185,6 +185,15 @@ Version is displayed in the site header next to the logo. It's defined in severa
 - The `**Version:**` line, the `## Current status (...)` heading and the changelog in this README
 
 ## Changelog
+
+### v0.36.1 — 2026-12-28
+- **Two open units that are both running low remind again.** This undoes v0.27.8. That release claimed to bring reminders back once you were down to your last unit, but for one open unit it gave exactly the same answer as the rule before it. Its only real effect was to go quiet when two units were open, both nearly finished, with nothing in reserve. Checked by running all three versions of the rule over the same shelves. The rule is now: an unopened spare of the type keeps it quiet, and an open unit does not count as a spare.
+- **The iPhone status bar is readable in the home-screen app.** v0.33.0 set it to `black-translucent`, which makes iOS draw the clock and battery in white, on top of a white header. It is `default` now. Icons already on a home screen can hold on to the old value, so there is also a blue strip behind the status bar in standalone mode, sized to the safe-area inset (so it is invisible wherever it is not needed).
+- **Home-screen help only appears on phones and tablets.** The sign-in tip, the Settings section and the toolbar "Install app" button all showed on computers, because desktop Chrome and Edge fire `beforeinstallprompt` too. The device is checked first now.
+- **The iPhone steps were out of date.** Other iPhone browsers have been able to add to the home screen since iOS 16.4, and Safari in iOS 26 can keep Share behind a three-dot button.
+- **Darker field outlines.** Text boxes, dropdowns and the off state of switches use a new `--border-control` colour at 3:1 or better (was 1.24:1). Labelled buttons, chips, cards and tables keep the light border, so the page does not turn into a grid of boxes.
+- **Bigger buttons on phone cards.** They were 36px tall and wrapped unevenly. Now they are 44px in two full rows, with Delete in red at the bottom left, away from where a scrolling thumb rests.
+- **Needs usage-worker v0.4.1**, which has the same reminder rule for the email.
 
 ### v0.36.0 — 2026-12-27
 - **Why this exists:** the user ran out of denture cleaning tablets and got no warning. Reminders are predicted from the mean lifespan of finished products of the same type, and a type needs at least 2 finished products before that mean is trusted. "Denture Care" had 1 (checked 2026-11-18), so it could never produce a reminder, and that silence looked exactly like "nothing is due."
