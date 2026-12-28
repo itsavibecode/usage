@@ -1,6 +1,6 @@
 # Usage Tracker
 
-**Version:** v0.35.0
+**Version:** v0.36.0
 
 A personal product usage tracker. Log everyday products (shampoo, toothpaste, deodorant, etc.), when you start and finish them, and what they cost — then get a clear picture of per-unit and per-day cost, total spend, and which items are still active.
 
@@ -8,7 +8,7 @@ Hosted as a static site on GitHub Pages with a Firebase Firestore backend. Phase
 
 ---
 
-## Current status (v0.35.0)
+## Current status (v0.36.0)
 
 ### ✅ Phase 1 — Data structure
 Data schema and calculations are in place. Each product stores:
@@ -22,6 +22,7 @@ Data schema and calculations are in place. Each product stores:
 | `unit` | enum | count, oz, fl oz, lb, g, kg, mL, L, gal, ft, m, pack, roll, sheet, load, serving |
 | `startDate` | date | When you started using the product |
 | `endDate` | date | Empty = still in use |
+| `reminderDays` | number | Optional. Expected lifespan in days for this one product. Replaces the learned type average in reorder reminders. Blank = use the average. |
 | `cost` | number | Pre-tax price — required |
 | `costWithTax` | number | Optional. If not set, cost calculations fall back to `cost`. |
 | `bundleStatus` | boolean | Part of a bundle purchase |
@@ -184,6 +185,15 @@ Version is displayed in the site header next to the logo. It's defined in severa
 - The `**Version:**` line, the `## Current status (...)` heading and the changelog in this README
 
 ## Changelog
+
+### v0.36.0 — 2026-12-27
+- **Why this exists:** the user ran out of denture cleaning tablets and got no warning. Reminders are predicted from the mean lifespan of finished products of the same type, and a type needs at least 2 finished products before that mean is trusted. "Denture Care" had 1 (checked 2026-11-18), so it could never produce a reminder, and that silence looked exactly like "nothing is due."
+- **New optional `reminderDays` field**, shown as **Expected lifespan (days)** after End date in the Add/Edit form. It replaces the type's learned mean for that one product and skips the 2-finished requirement. Blank, 0, negative or non-numeric values fall back to the learned mean.
+- **It is a lifespan, not a timer.** The existing 85% threshold still applies, so a product set to 60 days surfaces at day 51, with time left to reorder. The label and tooltip are worded to match.
+- **A spare still keeps it quiet.** The v0.27.8 rule (no reminder while 2 or more units of the type are on hand) is unchanged and applies to these products too.
+- **The number follows the product.** Duplicate, "Continue existing bundle" and the ASIN "Look up" all carry it over, so re-buying the same thing does not mean entering it again. It is also in the CSV export, the CSV import template and the JSON template help.
+- **Reminders say where the number came from.** A hand-set row reads "52d of 60d expected" with a "your own interval" tag instead of "of ~60d avg", because there may be no average behind it.
+- **Needs usage-worker v0.4.0**, which applies the same rule to the email digest. Until both are live, the in-app panel and the email can disagree.
 
 ### v0.35.0 — 2026-11-25
 - **Why this exists:** the Add dialog refuses to save without `productType`, `productName`, `size`, `unit`, `cost` and `upc`. That is correct for a product, and useless for the moment the user is actually in - interrupted mid-form, or holding an item whose price they will not know until they check the receipt. Before this, the only choices were to invent a number or lose the typing. **Save draft** keeps the form exactly as it stands and runs none of those checks.
