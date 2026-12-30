@@ -1,6 +1,6 @@
 # Usage Tracker
 
-**Version:** v0.36.1
+**Version:** v0.37.0
 
 A personal product usage tracker. Log everyday products (shampoo, toothpaste, deodorant, etc.), when you start and finish them, and what they cost — then get a clear picture of per-unit and per-day cost, total spend, and which items are still active.
 
@@ -8,7 +8,7 @@ Hosted as a static site on GitHub Pages with a Firebase Firestore backend. Phase
 
 ---
 
-## Current status (v0.36.1)
+## Current status (v0.37.0)
 
 ### ✅ Phase 1 — Data structure
 Data schema and calculations are in place. Each product stores:
@@ -185,6 +185,14 @@ Version is displayed in the site header next to the logo. It's defined in severa
 - The `**Version:**` line, the `## Current status (...)` heading and the changelog in this README
 
 ## Changelog
+
+### v0.37.0 — 2026-12-30
+- **Finishing a product offers to start the next one.** Finishing the last deodorant and opening a new one is one moment in real life, but it took two trips in the app: Finish on one row, then find the spare in Inventory and press Start. Now, if something unopened is waiting, the app asks right after Finish.
+- **What it offers, in order:** the same pack, then the same product (UPC, ASIN or name), then anything else of the same type. Within each it takes the lowest pack number, then the oldest purchase. Identical units show as one entry with a count. A "Which one" list appears only when there are different products to choose from.
+- **The start date is the day the last one was finished**, or the purchase date if that is later. It can be changed.
+- **It asks only after the Finish was saved**, and "Not now" changes nothing. With nothing unopened of that type, there is no question at all.
+- **"Start it" is held for just over half a second.** The new dialog opens in the same spot as the Finish one, so the second half of a double-click would otherwise start a product by accident.
+- Reuses the v0.20.1 Start dialog, so there is no new screen to learn. Setting an end date through Edit does not ask.
 
 ### v0.36.1 — 2026-12-28
 - **Two open units that are both running low remind again.** This undoes v0.27.8. That release claimed to bring reminders back once you were down to your last unit, but for one open unit it gave exactly the same answer as the rule before it. Its only real effect was to go quiet when two units were open, both nearly finished, with nothing in reserve. Checked by running all three versions of the rule over the same shelves. The rule is now: an unopened spare of the type keeps it quiet, and an open unit does not count as a spare.
